@@ -49,8 +49,8 @@ def words(text: str) -> tuple[str, ...]:
     return tuple(synonyms.get(word, word) for word in re.findall(r"[a-z0-9]+", text))
 
 
-# Each phrase is a required set of words (order does not matter).
-# Keys are questions, not IDs or generated responses.
+
+
 INTENTS = {
     "What is the Alcovia programme?": (
         "programme overview", "programme description", "alcovia overview",
@@ -169,7 +169,7 @@ def public_faq(faq: dict) -> dict:
 
 @lru_cache(maxsize=256)
 def intent_terms(alias: str) -> frozenset[str]:
-    # Cache only static vocabulary, never user queries.
+    
     return frozenset(words(alias))
 
 
@@ -193,7 +193,7 @@ def relevant(question: str, terms: set[str]) -> bool:
 
 
 def search(faqs: list[dict], role: str, query: str) -> dict:
-    # Filter privacy before retrieval, ranking or exposing result information.
+    
     visible = [f for f in faqs if f["audience"] == "all"
                or (f["audience"] == "internal" and role == "coach")]
     query_words = words(query)
@@ -210,8 +210,8 @@ def search(faqs: list[dict], role: str, query: str) -> dict:
         aliases = INTENTS.get(faq["question"], ())
         score = max((len(intent_terms(alias)) for alias in aliases
                      if intent_terms(alias) <= query_set), default=0)
-        # Generic names are useful as standalone topics, never as a fallback
-        # for questions about unspecified attributes such as prices or addresses.
+       
+       
         if "Alcovia programme" in faq["question"]:
             overview = " ".join(query_words) in {
                 "what is alcovia", "about alcovia", "tell me about alcovia",
