@@ -62,12 +62,12 @@ TOOLS = {
 
 
 def validation_error(exc: ValidationError | RequestValidationError) -> dict:
-    # Never reflect arbitrary payload content, especially data or credentials.
+   
     issues = []
     for error in exc.errors():
         path = ".".join(str(part) for part in error["loc"])
         kind = error["type"]
-        # Extra field names are untrusted; avoid echoing them.
+        
         if kind == "extra_forbidden":
             issues.append("unexpected field")
         elif kind == "missing":
@@ -87,8 +87,8 @@ def create_app(data_dir: Path = ROOT / "data", log_path: Path = ROOT / "actions_
 
     @app.exception_handler(StarletteHTTPException)
     async def http_error_handler(request, exc: StarletteHTTPException):
-        # FastAPI raises HTTP 400 instead of RequestValidationError for some
-        # malformed bodies, such as invalid UTF-8. Preserve the tool envelope.
+        
+        
         if exc.status_code == 400 and request.url.path.startswith("/tools/"):
             return JSONResponse(ToolError("invalid_request", "Request body could not be parsed.").response())
         return await http_exception_handler(request, exc)
