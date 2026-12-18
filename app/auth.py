@@ -13,15 +13,15 @@ class Caller:
 
     def require_student(self, student_id: str) -> str:
         student_id = canonical_id(student_id)
-        # Whether an out-of-scope ID exists is deliberately not disclosed.
+        
         if student_id not in self.student_ids:
             raise ToolError("forbidden", "You cannot access the requested student.")
         return student_id
 
 
 def authenticate(store: Store, caller_id: str, role: str) -> Caller:
-    # Identity is supplied by the authenticated app, never by tool arguments.
-    # Both sides of each relationship must agree before giving access.
+    
+    
     if role == "teen" and caller_id in store.students:
         allowed = {caller_id}
     elif role == "parent" and caller_id in store.parents:
