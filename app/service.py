@@ -56,7 +56,7 @@ def list_students(store: Store, caller: Caller, args: schemas.ListStudents) -> d
         result = select(row, "student_id", "name", "grade", "coach_id", "status")
         result["name"] = name
         students.append(result)
-    # This is a list/search tool: multiple scoped matches are a valid result.
+    
     return {"students": students}
 
 
@@ -65,8 +65,8 @@ def get_roadmap(store: Store, caller: Caller, args: schemas.StudentArgs) -> dict
     roadmap = store.roadmaps.get(sid)
     if roadmap is None:
         raise ToolError("not_found", "No roadmap has been recorded for this student.")
-    # A newer note explicitly contradicting a named, completed milestone must
-    # not be silently resolved by guessing. Do not infer from generic notes.
+    
+    
     updated = data_date(roadmap["updated_at"])
     for goal in roadmap["goals"]:
         for milestone in goal["milestones"]:
@@ -190,7 +190,7 @@ def reschedule_session(store: Store, caller: Caller, args: schemas.RescheduleSes
         other_start = store.local_datetime(other["start"])
         other_end = other_start + timedelta(minutes=other["duration_min"])
         if overlaps(target, end, other_start, other_end):
-            # Do not identify another family or expose the other session's time.
+            
             raise ToolError("invalid_request", "The requested slot is unavailable for the student or mentor.")
     result = {"session": session_view(store, {**session, "start": target.isoformat()})}
     store.commit("reschedule_session", caller.id, caller.role,
