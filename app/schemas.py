@@ -32,7 +32,7 @@ class ListSessions(StudentArgs):
 class GetProgress(StudentArgs):
     to: NonBlank | None = Field(default=None, description="Inclusive end date, YYYY-MM-DD.")
 
-    # The wire name is "from", which is a Python keyword.
+
     from_date: NonBlank | None = Field(default=None, alias="from", description="Inclusive start date, YYYY-MM-DD.")
 
 
