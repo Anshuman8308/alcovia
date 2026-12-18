@@ -1,4 +1,4 @@
-# Alcovia — Assistant Tool Service
+# Alcovia - Assistant Tool Service
 
 A deterministic FastAPI service for eight read/action tools. Python 3.11+; no API keys, database, model or frontend required.
 
